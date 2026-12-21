@@ -1,0 +1,18 @@
+name: psi-design
+version: 0.1.0
+description: UI/UX, layout, accessibility, and design-system specialist (read-only/staged).
+author: Guild Technology Solutions
+license: FSL-1.1-ALv2
+env_requires:
+- name: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_11434_API_KEY for psi-design
+  required: false
+- name: HERMES_WRITE_SAFE_ROOT
+  description: Configuration variable HERMES_WRITE_SAFE_ROOT for psi-design
+  required: false
+distribution_owned:
+- SOUL.md
+- config.yaml
+- profile.yaml
+- distribution.yaml
+- .no-bundled-skills

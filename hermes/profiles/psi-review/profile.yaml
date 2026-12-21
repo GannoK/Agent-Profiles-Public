@@ -1,0 +1,3 @@
+description: Independent read-only QA, diff, schema, and 4-Gate auditor for psi-ops
+  worktrees prior to SEC-BOUND-0007 human sign-off.
+description_auto: false

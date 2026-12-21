@@ -1,0 +1,23 @@
+Functional Source License, Version 1.1, Apache 2.0 Future License
+
+Abbreviation: FSL-1.1-ALv2
+
+Notice
+
+Copyright 2026 Guild Technology Solutions
+
+Terms and Conditions
+
+Licensor ("We") hereby grants you, on the terms and conditions set forth herein, a non-exclusive, royalty-free, worldwide license under Licensor's Copyright and Patent Claims to use, copy, modify, redistribute, and make available the Software, subject to the following restrictions and Future License grant.
+
+Permissible Uses and Restrictions
+
+You may use or modify the Software for any Non-Competing Use, including internal use, research, personal development, education, and building applications or services that do not offer a commercial product or hosted service that substitutes for the Software or Licensor's commercial offerings. You must preserve all copyright, trademark, and license notices on any copies or modifications.
+
+Future License (Apache License, Version 2.0)
+
+Effective on the second anniversary of the date We first make a specific version of the Software available under this License, We hereby grant you a license to that version of the Software under the terms and conditions of the Apache License, Version 2.0.
+
+Disclaimer of Warranties and Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.

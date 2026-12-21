@@ -1,0 +1,285 @@
+model:
+  provider: ollama-local
+  default: gpt-oss:20b
+  base_url: http://127.0.0.1:11434/v1
+  reasoning_effort: medium
+  api_mode: chat_completions
+providers:
+  ollama-local:
+    api: http://127.0.0.1:8080/v1
+    name: Vulkan0 Local
+    key_env: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+    models:
+      qwen3.5-9b-q4_k_m:
+        context_length: 65536
+    default_model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    model: qwen3.5-9b-q4_k_m
+    discover_models: true
+_config_version: 59
+approvals:
+  mode: manual
+  cron_mode: deny
+memory:
+  write_approval: true
+  provider: xrd_memory
+skills:
+  enabled: true
+  write_approval: true
+  guard_agent_created: true
+  external_dirs: []
+  disabled:
+  - hermes-agent
+security:
+  redact_secrets: true
+terminal:
+  home_mode: profile
+checkpoints:
+  enabled: true
+display:
+  message_reactions: true
+  in_app_tips: false
+  in_app_tours: false
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+plugins:
+  enabled: []
+  auto_apply: false
+_default_plugins_installed: []
+command_allowlist:
+- script execution via -e/-c flag
+moa:
+  presets:
+    default:
+      reference_models:
+      - provider: openrouter
+        model: deepseek/deepseek-v4-pro
+        enabled: true
+      degraded_reference_policy: loud
+      fanout: user_turn
+  reference_models:
+  - provider: openrouter
+    model: deepseek/deepseek-v4-pro
+    enabled: true
+  aggregator:
+    provider: openrouter
+    model: anthropic/claude-opus-4.8
+  degraded_reference_policy: loud
+  fanout: user_turn
+  enabled: false
+voice:
+  voice_chat_mode: chained
+tts:
+  provider: hikari_kokoro
+  providers:
+    hikari_kokoro:
+      type: command
+      command: hikari-speech-bridge tts --lane kokoro --input {input_path} --output
+        {output_path} --format {format} --voice {voice} --speed {speed}
+      voice: af_bella
+      speed: 1.0
+      format: mp3
+      timeout: 60
+      voice_compatible: true
+    hikari_cosyvoice:
+      type: command
+      command: hikari-speech-bridge tts --lane cosyvoice --input {input_path} --output
+        {output_path} --format {format} --voice {voice} --fallback-voice af_bella
+        --speed {speed}
+      voice: hikari-default
+      speed: 1.0
+      format: mp3
+      timeout: 120
+      voice_compatible: true
+fallback_providers:
+- provider: ollama-local
+  model: qwen3:32b
+- provider: ollama-local
+  model: gpt-oss:20b
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: true
+  non_interactive_hard_stop_enabled: true
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 3
+    same_tool_failure: 5
+    idempotent_no_progress: 3
+compression:
+  enabled: true
+  checkpoint_required: false
+  progress_notices: false
+  threshold: 0.75
+  threshold_tokens: 240000
+  target_ratio: 0.2
+  protect_first_n: 3
+  protect_last_n: 12
+  min_tail_user_messages: 1
+  max_attempts: 2
+  idle_compact_after_seconds: 240
+  hygiene_max_turn_hold_seconds: 10
+  proactive_prune_tokens: 220000
+  proactive_prune_min_result_chars: 6000
+  proactive_prune_min_reclaim_tokens: 3072
+auxiliary:
+  compression:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  title_generation:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  approval:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  background_review:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  curator:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  mcp:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  review:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  triage_specifier:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  vision:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  goal_judge:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  group_router:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  kanban_decomposer:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  memory_query_rewrite:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  moa_aggregator:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  moa_reference:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  monitor:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  profile_describer:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  tts_audio_tags:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  voice_chat:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  free_only: true
+fallback:
+  min_switch_reset_seconds: 120
+delegation:
+  provider: ollama-local
+  model: gpt-oss:20b
+  fallback_providers: []
+  max_concurrent_children: 2
+  max_spawn_depth: 1
+  orchestrator_enabled: true
+  subagent_auto_approve: false
+cron:
+  model_provider: ollama-local
+  model: qwen3.5-9b-q4_k_m
+disabled_toolsets:
+- terminal
+- code_execution
+- delegation
+- browser
+- computer_use
+- cronjob
+- connections
+- catalog
+- x_search
+- image_gen
+- video_gen
+- tts
+tool_output:
+  max_bytes: 50000
+  max_lines: 2000
+  max_line_length: 6000
+reasoning_effort: medium
+quick_commands:
+  vram:
+    command: ollama ps && printf 'RX6600XT busy=%s%% vram_mib=%d gtt_mib=%d\n' "$(cat
+      /sys/class/drm/card0/device/gpu_busy_percent 2>/dev/null || echo 0)" $(( $(cat
+      /sys/class/drm/card0/device/mem_info_vram_used 2>/dev/null || echo 0) / 1048576
+      )) $(( $(cat /sys/class/drm/card0/device/mem_info_gtt_used 2>/dev/null || echo
+      0) / 1048576 ))
+  gates:
+    command: '"${GTS_WORKSPACE_ROOT}/gts-psi/scripts/audit-repos-readonly.sh"'
+  wt:
+    command: git --no-optional-locks -C ${HIKARI_STORAGE_ROOT}/worktrees/hikari-dual-gpu-router-01
+      status --short
+  c:
+    target: /compress
+stt:
+  enabled: true
+  provider: hikari_speaches
+  language: en
+  providers:
+    hikari_speaches:
+      type: command
+      command: hikari-speech-bridge stt --input {input_path} --output {output_path}
+        --model {model} --language {language} --format {format}
+      model: Systran/faster-distil-whisper-large-v3
+      language: en
+      format: txt
+      normalize: false
+      timeout: 120

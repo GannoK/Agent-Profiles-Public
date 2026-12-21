@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.guildtechnologysolutions.com/hikari/hikari_hermes_profile.v1.schema.json",
+  "title": "Hikari PSI HermesProfileConfig Declarative Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "label",
+    "role_tier",
+    "safe_roots",
+    "default_cwd",
+    "default_model",
+    "provider",
+    "egress_class",
+    "supports_text_only_mode",
+    "supports_approval_gate"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "gts.hikari.hermes_profile/v1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^psi-[a-z0-9][a-z0-9_-]*$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role_tier": {
+      "const": "ops"
+    },
+    "safe_roots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "default_cwd": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_model": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "egress_class": {
+      "type": "string",
+      "enum": [
+        "loopback_only",
+        "configured_cloud_provider"
+      ]
+    },
+    "supports_text_only_mode": {
+      "type": "boolean"
+    },
+    "supports_approval_gate": {
+      "type": "boolean"
+    },
+    "hermes_distribution_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommended_catalog_plugins": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

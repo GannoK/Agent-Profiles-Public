@@ -1,0 +1,54 @@
+name: psi-triage
+version: 0.1.0
+description: Declarative GTS ops agent profile (psi-triage).
+author: Guild Technology Solutions
+license: FSL-1.1-ALv2
+env_requires:
+- name: BROWSERBASE_ADVANCED_STEALTH
+  description: Configuration variable BROWSERBASE_ADVANCED_STEALTH for psi-triage
+  required: false
+- name: BROWSERBASE_PROXIES
+  description: Configuration variable BROWSERBASE_PROXIES for psi-triage
+  required: false
+- name: BROWSER_INACTIVITY_TIMEOUT
+  description: Configuration variable BROWSER_INACTIVITY_TIMEOUT for psi-triage
+  required: false
+- name: BROWSER_SESSION_TIMEOUT
+  description: Configuration variable BROWSER_SESSION_TIMEOUT for psi-triage
+  required: false
+- name: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_11434_API_KEY for psi-triage
+  required: false
+- name: HERMES_CUSTOM_127_0_0_1_8080_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_8080_API_KEY for psi-triage
+  required: false
+- name: HERMES_WRITE_SAFE_ROOT
+  description: Configuration variable HERMES_WRITE_SAFE_ROOT for psi-triage
+  required: false
+- name: IMAGE_TOOLS_DEBUG
+  description: Configuration variable IMAGE_TOOLS_DEBUG for psi-triage
+  required: false
+- name: MOA_TOOLS_DEBUG
+  description: Configuration variable MOA_TOOLS_DEBUG for psi-triage
+  required: false
+- name: TERMINAL_LIFETIME_SECONDS
+  description: Configuration variable TERMINAL_LIFETIME_SECONDS for psi-triage
+  required: false
+- name: TERMINAL_MODAL_IMAGE
+  description: Configuration variable TERMINAL_MODAL_IMAGE for psi-triage
+  required: false
+- name: TERMINAL_TIMEOUT
+  description: Configuration variable TERMINAL_TIMEOUT for psi-triage
+  required: false
+- name: VISION_TOOLS_DEBUG
+  description: Configuration variable VISION_TOOLS_DEBUG for psi-triage
+  required: false
+- name: WEB_TOOLS_DEBUG
+  description: Configuration variable WEB_TOOLS_DEBUG for psi-triage
+  required: false
+distribution_owned:
+- SOUL.md
+- config.yaml
+- profile.yaml
+- distribution.yaml
+- .no-bundled-skills

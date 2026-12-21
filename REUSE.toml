@@ -1,0 +1,31 @@
+version = 1
+SPDX-PackageName = "Agent-Profiles-Public"
+SPDX-PackageSupplier = "Guild Technology Solutions"
+
+[[annotations]]
+path = [
+    ".gitignore",
+    "REUSE.toml",
+    "hermes/**",
+    "hermes/profiles/*/.env.example",
+    "hermes/profiles/*/.no-bundled-skills",
+    "hikari/**",
+    "schemas/**",
+    "security/security_profile.yaml",
+    "tools/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Guild Technology Solutions"
+SPDX-License-Identifier = "FSL-1.1-ALv2"
+
+[[annotations]]
+path = [
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "NOTICE",
+    "README.md",
+    "security/SECURITY_BOUNDARIES.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Guild Technology Solutions"
+SPDX-License-Identifier = "CC-BY-4.0"

@@ -1,0 +1,28 @@
+name: psi-ops
+version: 0.1.0
+description: Hardened GTS PSI/Hikari engineering profile with manual approvals and
+  staged memory/skill gates
+author: Guild Technology Solutions
+license: FSL-1.1-ALv2
+env_requires:
+- name: GOOGLE_API_KEY
+  description: Configuration variable GOOGLE_API_KEY for psi-ops
+  required: false
+- name: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_11434_API_KEY for psi-ops
+  required: false
+- name: HERMES_CUSTOM_127_0_0_1_8080_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_8080_API_KEY for psi-ops
+  required: false
+- name: HERMES_WRITE_SAFE_ROOT
+  description: Configuration variable HERMES_WRITE_SAFE_ROOT for psi-ops
+  required: false
+- name: OPENROUTER_API_KEY
+  description: Configuration variable OPENROUTER_API_KEY for psi-ops
+  required: false
+distribution_owned:
+- SOUL.md
+- config.yaml
+- profile.yaml
+- distribution.yaml
+- .no-bundled-skills

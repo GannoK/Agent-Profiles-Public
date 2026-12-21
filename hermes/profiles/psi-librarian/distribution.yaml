@@ -1,0 +1,22 @@
+name: psi-librarian
+version: 0.1.0
+description: Knowledge archivist staging deduplicated INFERENCE entries into Xrd Brain
+  and Obsidian H2/H3 nodes after operator approval.
+author: Guild Technology Solutions
+license: FSL-1.1-ALv2
+env_requires:
+- name: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_11434_API_KEY for psi-librarian
+  required: false
+- name: HERMES_CUSTOM_127_0_0_1_8080_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_8080_API_KEY for psi-librarian
+  required: false
+- name: HERMES_WRITE_SAFE_ROOT
+  description: Configuration variable HERMES_WRITE_SAFE_ROOT for psi-librarian
+  required: false
+distribution_owned:
+- SOUL.md
+- config.yaml
+- profile.yaml
+- distribution.yaml
+- .no-bundled-skills

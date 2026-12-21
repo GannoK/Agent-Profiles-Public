@@ -1,0 +1,18 @@
+{
+  "schema_version": "gts.hikari.hermes_profile/v1.0",
+  "profile_id": "psi-librarian",
+  "label": "psi-librarian",
+  "role_tier": "ops",
+  "safe_roots": [
+    "${HIKARI_SAFE_ROOT}/psi-librarian",
+    "${HIKARI_SAFE_ROOT}/triage-reports"
+  ],
+  "default_cwd": "${HIKARI_SAFE_ROOT}/psi-librarian",
+  "default_model": "gpt-oss:20b",
+  "provider": "ollama-local",
+  "egress_class": "loopback_only",
+  "supports_text_only_mode": true,
+  "supports_approval_gate": true,
+  "hermes_distribution_path": "hermes/profiles/psi-librarian",
+  "recommended_catalog_plugins": []
+}

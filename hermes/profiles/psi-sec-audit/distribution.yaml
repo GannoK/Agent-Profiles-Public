@@ -1,0 +1,22 @@
+name: psi-sec-audit
+version: 0.1.0
+description: Airlocked SAST, secret-boundary, REUSE v3.3, and bounded adversarial/decompile
+  auditor under SEC-BOUND-0001..0010.
+author: Guild Technology Solutions
+license: FSL-1.1-ALv2
+env_requires:
+- name: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_11434_API_KEY for psi-sec-audit
+  required: false
+- name: HERMES_CUSTOM_127_0_0_1_8080_API_KEY
+  description: Configuration variable HERMES_CUSTOM_127_0_0_1_8080_API_KEY for psi-sec-audit
+  required: false
+- name: HERMES_WRITE_SAFE_ROOT
+  description: Configuration variable HERMES_WRITE_SAFE_ROOT for psi-sec-audit
+  required: false
+distribution_owned:
+- SOUL.md
+- config.yaml
+- profile.yaml
+- distribution.yaml
+- .no-bundled-skills

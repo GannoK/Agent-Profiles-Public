@@ -1,0 +1,18 @@
+{
+  "schema_version": "gts.hikari.hermes_profile/v1.0",
+  "profile_id": "psi-ops",
+  "label": "psi-ops",
+  "role_tier": "ops",
+  "safe_roots": [
+    "${HIKARI_SAFE_ROOT}/psi-ops",
+    "${HIKARI_SAFE_ROOT}/triage-reports"
+  ],
+  "default_cwd": "${HIKARI_SAFE_ROOT}/psi-ops",
+  "default_model": "qwen4:35b-a3b",
+  "provider": "ollama-local",
+  "egress_class": "loopback_only",
+  "supports_text_only_mode": true,
+  "supports_approval_gate": true,
+  "hermes_distribution_path": "hermes/profiles/psi-ops",
+  "recommended_catalog_plugins": []
+}

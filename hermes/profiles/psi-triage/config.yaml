@@ -1,0 +1,405 @@
+_config_version: 59
+database:
+  journal_mode: wal
+runtime:
+  nofile_soft_limit: 4096
+attachments:
+  storage: hermes-home
+plugins:
+  enabled: []
+  auto_apply: false
+model:
+  default: qwen3.5-9b-q4_k_m
+  provider: ollama-local
+  base_url: http://127.0.0.1:8080/v1
+  api_mode: chat_completions
+  key_env: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+  reasoning_effort: none
+kanban:
+  review_dispatch: true
+cron:
+  catch_up_missed: true
+  model_provider: ollama-local
+  model: qwen3.5-9b-q4_k_m
+terminal:
+  backend: local
+  cwd: ''
+  timeout: 180
+  home_mode: profile
+  docker_mount_cwd_to_workspace: false
+  lifetime_seconds: 300
+  container_cpu: 1
+  container_memory: 5120
+  container_disk: 51200
+  container_persistent: true
+  font_family: ''
+browser:
+  inactivity_timeout: 120
+  allow_private_urls: false
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: true
+  non_interactive_hard_stop_enabled: true
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 3
+    same_tool_failure: 5
+    idempotent_no_progress: 3
+compression:
+  enabled: true
+  checkpoint_required: false
+  progress_notices: false
+  threshold: 0.65
+  threshold_tokens: 36864
+  codex_gpt55_autoraise: true
+  target_ratio: 0.2
+  protect_last_n: 12
+  min_tail_user_messages: 1
+  max_attempts: 2
+  codex_app_server_auto: native
+  codex_responses_native: false
+  codex_responses_compact_threshold: null
+  protect_first_n: 3
+  idle_compact_after_seconds: 240
+  hygiene_max_turn_hold_seconds: 10
+  proactive_prune_tokens: 18000
+  proactive_prune_min_result_chars: 4000
+  proactive_prune_min_reclaim_tokens: 2048
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  prefetch_spill_enabled: false
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 10
+  provider: xrd_memory
+  write_approval: true
+max_concurrent_sessions: null
+group_sessions_per_user: true
+streaming:
+  enabled: false
+skills:
+  write_approval: true
+  guard_agent_created: true
+  disabled:
+  - hermes-agent
+agent:
+  max_turns: 500
+  verbose: false
+  service_tier: ''
+  fast_auto_seconds: 60
+  personalities: {}
+gateway:
+  signal_interrupt_grace_timeout: 1
+  delivery_ledger: true
+  platform_connect_timeout: 30
+  loop_watchdog: true
+  loop_watchdog_probe_interval_s: 30.0
+  loop_watchdog_probe_timeout_s: 10.0
+  loop_watchdog_max_strikes: 3
+  allow_all_users: false
+  bot_loop_guard:
+    enabled: true
+    max_events: 20
+    window_seconds: 300
+    cooldown_seconds: 600
+  startup_watchdog: true
+  startup_watchdog_timeout_seconds: 300
+  write_sessions_json: true
+  auto_multiplex_migration: true
+  scale_to_zero:
+    idle_timeout_minutes: 2
+  restart_loop_guard:
+    max_restarts: 3
+    window_seconds: 60
+    max_gap_seconds: 300
+  respawn_storm:
+    max_starts: 5
+    window_seconds: 120
+  message_timestamps:
+    enabled: false
+  max_inbound_media_bytes: 134217728
+  trust_env: true
+  strict: false
+  media_delivery_allow_dirs: []
+  trust_recent_files: true
+  trust_recent_files_seconds: 600
+platform_toolsets:
+  cli:
+  - hermes-cli
+  telegram:
+  - hermes-telegram
+  discord:
+  - hermes-discord
+  whatsapp:
+  - hermes-whatsapp
+  slack:
+  - hermes-slack
+  signal:
+  - hermes-signal
+  qqbot:
+  - hermes-qqbot
+  yuanbao:
+  - hermes-yuanbao
+  teams:
+  - hermes-teams
+  google_chat:
+  - hermes-google_chat
+stt:
+  enabled: true
+  local:
+    model: base
+  language: en
+  openai:
+    model: whisper-1
+    language: ''
+    timeout: 60
+    max_retries: 1
+  provider: hikari_speaches
+  providers:
+    hikari_speaches:
+      type: command
+      command: hikari-speech-bridge stt --input {input_path} --output {output_path}
+        --model {model} --language {language} --format {format}
+      model: Systran/faster-distil-whisper-large-v3
+      language: en
+      format: txt
+      normalize: false
+      timeout: 120
+code_execution:
+  timeout: 300
+  max_tool_calls: 50
+  mode: project
+delegation:
+  backend: default
+  provider: ollama-local
+  model: gpt-oss:20b
+  fallback_providers: []
+  max_concurrent_children: 1
+  max_spawn_depth: 1
+  orchestrator_enabled: false
+  subagent_auto_approve: false
+display:
+  compact: false
+  cleanup_progress: false
+  suppress_warning_notifications: false
+  busy_input_mode: interrupt
+  background_process_notifications: concise
+  bell_on_complete: false
+  bell_on_prompt: false
+  streaming: true
+  skin: default
+  personality: technical
+  resume_last_session: false
+  in_app_tours: false
+  message_reactions: true
+  pet:
+    enabled: false
+    slug: jill-stingray
+    scale: 0.8
+  in_app_tips: false
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+auth:
+  adopt_external_logins: true
+  codex_login_flow: device_code
+updates:
+  check: true
+  pre_update_backup: false
+  backup_keep: 5
+  non_interactive_local_changes: stash
+approvals:
+  mode: manual
+  cron_mode: deny
+security:
+  allow_private_urls: false
+  redact_secrets: true
+voice:
+  voice_chat_mode: chained
+providers:
+  ollama-local:
+    api: http://127.0.0.1:8080/v1
+    name: Vulkan0 Local
+    key_env: HERMES_CUSTOM_127_0_0_1_11434_API_KEY
+    models:
+      qwen3.5-9b-q4_k_m:
+        context_length: 65536
+    default_model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    model: qwen3.5-9b-q4_k_m
+    discover_models: true
+local_runtime:
+  enabled: false
+fallback_providers:
+- provider: ollama-local
+  model: gpt-oss:20b
+auxiliary:
+  title_generation:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  compression:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  approval:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  background_review:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  curator:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  mcp:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  review:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  triage_specifier:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  vision:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  goal_judge:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  group_router:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  kanban_decomposer:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  memory_query_rewrite:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  moa_aggregator:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  moa_reference:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  monitor:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  profile_describer:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  tts_audio_tags:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  voice_chat:
+    provider: ollama-local
+    model: qwen3.5-9b-q4_k_m
+    base_url: http://127.0.0.1:8080/v1
+    reasoning_effort: none
+  free_only: true
+desktop:
+  font_family: ''
+checkpoints:
+  enabled: true
+context:
+  engine: compressor
+webapp:
+  enabled: true
+  host: 0.0.0.0
+_default_plugins_installed: []
+fallback:
+  min_switch_reset_seconds: 120
+disabled_toolsets:
+- code_execution
+- web
+- search
+- delegation
+- browser
+- computer_use
+- cronjob
+- connections
+- catalog
+- x_search
+- image_gen
+- video_gen
+- tts
+tool_output:
+  max_bytes: 50000
+  max_lines: 2000
+  max_line_length: 6000
+reasoning_effort: none
+quick_commands:
+  vram:
+    command: ollama ps && printf 'RX6600XT busy=%s%% vram_mib=%d gtt_mib=%d\n' "$(cat
+      /sys/class/drm/card0/device/gpu_busy_percent 2>/dev/null || echo 0)" $(( $(cat
+      /sys/class/drm/card0/device/mem_info_vram_used 2>/dev/null || echo 0) / 1048576
+      )) $(( $(cat /sys/class/drm/card0/device/mem_info_gtt_used 2>/dev/null || echo
+      0) / 1048576 ))
+  gates:
+    command: '"${GTS_WORKSPACE_ROOT}/gts-psi/scripts/audit-repos-readonly.sh"'
+  wt:
+    command: git --no-optional-locks -C ${HIKARI_STORAGE_ROOT}/worktrees/hikari-dual-gpu-router-01
+      status --short
+  c:
+    target: /compress
+tts:
+  provider: hikari_kokoro
+  providers:
+    hikari_kokoro:
+      type: command
+      command: hikari-speech-bridge tts --lane kokoro --input {input_path} --output
+        {output_path} --format {format} --voice {voice} --speed {speed}
+      voice: af_heart
+      speed: 1.0
+      format: mp3
+      timeout: 60
+      voice_compatible: true
+    hikari_cosyvoice:
+      type: command
+      command: hikari-speech-bridge tts --lane cosyvoice --input {input_path} --output
+        {output_path} --format {format} --voice {voice} --fallback-voice af_heart
+        --speed {speed}
+      voice: hikari-default
+      speed: 1.0
+      format: mp3
+      timeout: 120
+      voice_compatible: true
